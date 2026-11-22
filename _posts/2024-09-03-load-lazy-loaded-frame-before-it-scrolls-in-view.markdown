@@ -2,6 +2,7 @@
 layout: post
 title: "How to load a lazy loaded turbo frame a bit before it scrolls into view"
 date: 2024-09-02
+last_modified_at: 2026-11-22
 categories: articles
 tags: rails hotwire turbo turbo-frames lazy-loading
 ---
@@ -70,10 +71,14 @@ Now we just need to make it load.
 
 Thankfully, In the before mentioned [FrameController](https://github.com/hotwired/turbo/blob/main/src/core/frames/frame_controller.js){:target="_blank"} class Turbo is doing extra work to react to changes in the HTML. In particular, there's a `loadingStyleChanged` function that Turbo runs whenever the loading attribute changes and it adjusts the frame logic.
 
-So, to cause a lazy loaded frame to load right now all we need to do is change its `loading` attribute directly on the HTML element:
+So, to cause a lazy loaded frame to load right now all we need to do is change its `loading` attribute, when it's not already loading, directly on the HTML element. :
 ```javascript
-this.element.setAttribute("loading", "eager")
+if (!this.element.hasAttribute("busy")) {
+  this.element.setAttribute("loading", "eager")
+}
 ```
+
+Turbo adds the `busy` attribute while a frame is loading. We check it to avoid starting the same request again if Turbo has already started loading the frame, for example when it's already in view.
 
 I really like this as an example of how useful Hotwire's philosophy of treating HTML as the **state of the UI** and not just as *the rendering of the state*. We don't have to wade through some arcane Turbo calls but instead we can just modify the HTML and Turbo will adapt. Turbo does the hard work to allow us to have *a simpler mental model*.
 
@@ -100,7 +105,9 @@ export default class extends Controller {
     const lastEntry = entries.slice(-1)[0]
     if (lastEntry?.isIntersecting) {
       this.observer.unobserve(this.element) // We only need to do this once
-      this.element.setAttribute("loading", "eager")
+      if (!this.element.hasAttribute("busy")) {
+        this.element.setAttribute("loading", "eager")
+      }
     }
   }
 }
@@ -127,4 +134,3 @@ I had this idea at first, it would be a small change to Turbo. But then I starte
 The simplest would be to extend Turbo Frame interface with something like `lazy-loading-root-margin` attribute to allow directly setting a custom `rootMargin`. However, I don't know how to explain this in Turbo docs without writing everything I wrote in this blog post. And at this point you might as well take this solution and **keep full control over it**.
 
 Plus, it's like 20 lines in total. Just copy paste it in your project. It's going to be easier to maintain in the long run.
-
