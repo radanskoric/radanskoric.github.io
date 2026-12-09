@@ -1,0 +1,29 @@
+# Radan Skorić's website
+
+> I write about Ruby, Hotwire, and what I call New Craft: how we build and trust software when we write it with LLMs.
+
+[Explore the blog](https://radan.dev/explore/) to browse all three topics or find posts by category and tag.
+
+## Ruby
+
+I like Ruby for how clearly a few lines can express an idea. I also like being able to open a console and find out exactly how those lines work.
+
+- [Ruby](https://radan.dev/tags/ruby/): Language features, development tools, and experiments in writing readable Ruby.
+- [Rails](https://radan.dev/tags/rails/): Building Rails applications, from database queries to the asset pipeline.
+
+## Hotwire
+
+I use Hotwire to build web applications with HTML and Rails. I write about how the pieces fit together and where to look when a page behaves unexpectedly.
+
+- [Hotwire](https://radan.dev/tags/hotwire/): Building interactive applications with server-rendered HTML.
+- [Turbo](https://radan.dev/tags/turbo/): How Turbo updates pages and how to debug unexpected behavior.
+- [Turbo Frames](https://radan.dev/tags/turbo-frames/): Loading and updating individual regions of a page.
+- [Master Hotwire](https://masterhotwire.com/): My book on Hotwire.
+
+## New Craft
+
+What can I hand over to a coding agent, and what do I need to verify myself? These posts look at familiar practices like testing and refactoring through that question.
+
+- [New Craft](https://radan.dev/tags/new-craft/): What changes about writing and reviewing software when an LLM helps write the code.
+- [Refactoring](https://radan.dev/tags/refactoring/): Reshaping existing code to make the next change easier.
+- [Testing](https://radan.dev/tags/testing/): Test coverage and the practical work of maintaining a test suite.

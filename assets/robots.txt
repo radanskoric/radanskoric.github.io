@@ -1,0 +1,9 @@
+---
+permalink: /robots.txt
+---
+
+User-agent: *
+Disallow: /norobots/
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+
+Sitemap: {{ '/sitemap.xml' | absolute_url }}
