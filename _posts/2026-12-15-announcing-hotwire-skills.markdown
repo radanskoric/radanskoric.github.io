@@ -4,6 +4,7 @@ title: "Hotwire Skills, distilled from my book"
 date: 2026-12-15
 categories: news
 tags: hotwire turbo stimulus ai tools
+image: assets/img/posts/covers/hotwire-in-hands.png
 ---
 
 I've published [Hotwire Skills](https://book.masterhotwire.com/skills){:target="_blank"}: a collection of skills for AI coding agents working with Hotwire, distilled from my book, "Master Hotwire". I've been using them for a while myself and found they steer the agents in the right direction, in a meaningful way.
